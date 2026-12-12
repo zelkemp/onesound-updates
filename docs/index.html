@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONEsound — вся музыка под рукой</title>
+<meta name="description" content="ONEsound — бесплатный плеер для Windows: Яндекс Музыка, Spotify и музыка с компьютера в одном окне. Визуализации, караоке, «Вместе», игровой оверлей.">
+<meta property="og:title" content="ONEsound — вся музыка под рукой">
+<meta property="og:description" content="Яндекс Музыка, Spotify и музыка с ПК в одном красивом плеере для Windows.">
+<meta property="og:image" content="img/home.webp">
+<meta name="theme-color" content="#0d0a17">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a17; --bg2:#151024; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --text:#f2eefc; --muted:#a69cc2; --accent:#8b5cf6; --accent2:#b69cff; --pink:#f0a5f2;
+  --yandex:#ffcc00; --spotify:#1ed760;
+  --display:'Unbounded',system-ui,sans-serif; --font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+/* glow background */
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(700px 480px at 12% -8%,rgba(240,165,242,.20),transparent 65%),
+   radial-gradient(800px 560px at 92% 6%,rgba(139,92,246,.30),transparent 62%),
+   radial-gradient(900px 600px at 50% 110%,rgba(62,230,160,.08),transparent 60%),
+   var(--bg)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(13,10,23,.62);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand b{font-weight:800}
+.brand span{font-weight:600;opacity:.92}
+.navlinks{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:600;transition:transform .15s ease,box-shadow .2s ease,background .2s ease;white-space:nowrap}
+.btn-sm{padding:9px 18px;font-size:14px;background:var(--accent);color:#fff}
+.btn-sm:hover{background:#7c4cf0}
+.btn-big{padding:18px 30px;font-size:18px;color:#fff;background:linear-gradient(135deg,#a879ff 0%,#8b5cf6 50%,#6d3ff0 100%);box-shadow:0 10px 40px -8px rgba(139,92,246,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-big:hover{transform:translateY(-2px);box-shadow:0 16px 50px -8px rgba(139,92,246,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-big svg{width:22px;height:22px}
+.btn-ghost{padding:17px 26px;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* hero */
+.hero{padding:84px 0 40px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--spotify);box-shadow:0 0 10px var(--spotify)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6.4vw,76px);line-height:1.04;letter-spacing:-.035em;margin:26px auto 22px;max-width:900px}
+.grad{background:linear-gradient(90deg,var(--yandex) 0%,var(--pink) 45%,var(--accent2) 65%,var(--spotify) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:640px;margin:0 auto}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:38px 0 16px}
+.meta{font-size:14px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.meta .dot{opacity:.5;margin:0 8px}
+
+.shot-hero{position:relative;margin:56px auto 0;max-width:1060px}
+.shot-hero::before{content:"";position:absolute;inset:8% 6% -4%;background:radial-gradient(closest-side,rgba(139,92,246,.55),transparent);filter:blur(40px);z-index:-1}
+.frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 120px -30px rgba(0,0,0,.8)}
+.frame .bar{height:34px;background:#1a1528;display:flex;align-items:center;gap:7px;padding:0 14px}
+.frame .bar i{width:11px;height:11px;border-radius:50%;background:#3a3150}
+.float{position:absolute;border-radius:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14)}
+.float.ov{right:-28px;bottom:-30px;width:min(340px,38%)}
+
+/* services strip */
+.services{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:70px 0 0}
+.chip{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.chip .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px}
+.ic.y{background:var(--yandex);color:#111}
+.ic.s{background:var(--spotify);color:#111}
+.ic.p{background:linear-gradient(135deg,#b69cff,#8b5cf6)}
+
+/* sections */
+section{padding:96px 0 0}
+.h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em;line-height:1.12;text-align:center}
+.sub{color:var(--muted);text-align:center;max-width:600px;margin:14px auto 0;font-size:17px}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.f{padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.f:hover{border-color:rgba(182,156,255,.35);transform:translateY(-3px)}
+.f .em{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px;background:rgba(139,92,246,.16);border:1px solid rgba(182,156,255,.2)}
+.f h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.f p{color:var(--muted);font-size:15px}
+
+/* showcase */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:70px}
+.show.rev .txt{order:2}
+.show .txt h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.show .txt p{color:var(--muted);font-size:17px}
+.show .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.show .img{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px;counter-reset:s}
+.step{padding:28px;border-radius:20px;background:var(--card);border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--display);font-weight:800;font-size:15px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);margin-bottom:16px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+.step kbd{font-family:var(--font);font-size:13px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--text);white-space:nowrap}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.note{display:flex;gap:14px;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:15px;color:var(--muted)}
+.note b{color:var(--text)}
+.note .ni{font-size:20px;line-height:1.3}
+
+/* final cta */
+.final{margin:110px 0 0;padding:64px 28px;border-radius:28px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 20% 0%,rgba(240,165,242,.25),transparent 60%),radial-gradient(700px 360px at 90% 100%,rgba(139,92,246,.45),transparent 60%),#17112a;border:1px solid rgba(182,156,255,.2)}
+.final img.logo{width:76px;height:76px;border-radius:20px;margin:0 auto 22px;box-shadow:0 12px 40px -8px rgba(139,92,246,.8)}
+.final .cta{margin-bottom:14px}
+
+footer{padding:56px 0 46px;text-align:center;color:var(--muted);font-size:14px}
+footer .by{font-size:15px;color:var(--text);margin-bottom:8px}
+footer .by b{background:linear-gradient(90deg,var(--pink),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:900px){
+  .features,.steps{grid-template-columns:1fr 1fr}
+  .show,.show.rev{grid-template-columns:1fr;gap:26px}
+  .show.rev .txt{order:0}
+  .navlinks{display:none}
+  .float.ov{right:-8px;bottom:-24px}
+}
+@media (max-width:600px){
+  .features,.steps,.notes{grid-template-columns:1fr}
+  .hero{padding-top:56px}
+  .eyebrow{font-size:11px;letter-spacing:.05em}
+  .btn-big{width:100%}
+  .btn-ghost{width:100%}
+  .float.ov{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt=""><span><b>ONE</b>sound</span></a>
+    <div class="navlinks">
+      <a href="#features">Возможности</a>
+      <a href="#install">Установка</a>
+      <a href="https://github.com/zelkemp/onesound-updates/releases" target="_blank" rel="noopener">Все версии</a>
+    </div>
+    <a class="btn btn-sm dl-exe" href="https://github.com/zelkemp/onesound-updates/releases/latest/download/ONEsound-Setup.exe">Скачать</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i>Яндекс Музыка + Spotify = ONEsound</span>
+    <h1>Вся музыка <span class="grad">под&nbsp;рукой</span></h1>
+    <p class="lead">Яндекс Музыка, Spotify и треки с компьютера в одном красивом плеере для Windows. Одна очередь и одна кнопка Play.</p>
+    <div class="cta">
+      <a class="btn btn-big dl-exe" href="https://github.com/zelkemp/onesound-updates/releases/latest/download/ONEsound-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Скачать для Windows
+      </a>
+      <a class="btn btn-ghost dl-zip" href="https://github.com/zelkemp/onesound-updates/releases/latest">ZIP-версия</a>
+    </div>
+    <p class="meta"><span class="ver">Последняя версия</span><span class="dot">•</span>Windows 10 / 11, 64-бит<span class="dot">•</span>Бесплатно</p>
+
+    <div class="shot-hero">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/home.webp" width="1320" height="820" alt="Главный экран ONEsound"></div>
+      <img class="float ov" src="img/overlay.webp" width="380" height="118" alt="Мини-плеер поверх игры">
+    </div>
+
+    <div class="services">
+      <div class="chip"><span class="ic y">♪</span>Яндекс Музыка</div>
+      <div class="chip"><span class="ic s">●</span>Spotify</div>
+      <div class="chip"><span class="ic p">▶</span>Музыка на ПК</div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="h2">Не просто плеер</h2>
+    <p class="sub">Всё, чего не хватало в обычных клиентах, и немного того, чего вы не ждали.</p>
+    <div class="features">
+      <div class="f"><div class="em">🌀</div><h3>Слияние сервисов</h3><p>Любимые треки из Яндекс Музыки и Spotify в одной волне. Переключаться между приложениями больше не нужно.</p></div>
+      <div class="f"><div class="em">🌌</div><h3>Живые визуализации</h3><p>Слияние, Туманность, Орбиты, Полосы, Сияние и Галактика. Двигаются в такт музыке, цвета под вашу тему.</p></div>
+      <div class="f"><div class="em">🎤</div><h3>Караоке</h3><p>Текст песни подсвечивается построчно в такт. Клик по строке перематывает трек.</p></div>
+      <div class="f"><div class="em">👯</div><h3>Вместе</h3><p>Добавляйте друзей по коду, собирайте группы и общую библиотеку, оставляйте комментарии к трекам.</p></div>
+      <div class="f"><div class="em">🎮</div><h3>Игровой оверлей</h3><p>Компактный мини-плеер поверх игр и окон: переключить трек, не сворачивая игру.</p></div>
+      <div class="f"><div class="em">🐾</div><h3>Питомец и итоги недели</h3><p>50 питомцев танцуют под музыку, а раз в неделю — ваш топ, любимый час и вайб недели.</p></div>
+    </div>
+
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Караоке</span>
+        <h3>Пойте вместе с любимыми треками</h3>
+        <p>Полноэкранный режим с обложкой и текстом, который подсвечивается в такт. Тексты подтягиваются автоматически или из файла .lrc рядом с треком.</p>
+      </div>
+      <div class="img"><img src="img/karaoke.webp" width="1320" height="820" loading="lazy" alt="Караоке-режим"></div>
+    </div>
+
+    <div class="show rev">
+      <div class="txt">
+        <span class="tag">Итоги недели</span>
+        <h3>Ваша музыкальная неделя одной карточкой</h3>
+        <p>Минуты, топ треков, самый заслушанный час и вайб недели. Сохраните картинку и поделитесь с друзьями. История хранится только на вашем компьютере.</p>
+      </div>
+      <div class="img"><img src="img/wrapped.webp" width="1320" height="820" loading="lazy" alt="Итоги недели"></div>
+    </div>
+
+    <div class="show">
+      <div class="txt">
+        <span class="tag">Вместе</span>
+        <h3>Слушайте с друзьями</h3>
+        <p>Обменяйтесь кодами, создайте группу и собирайте общую библиотеку. Запустите общую волну одной кнопкой.</p>
+      </div>
+      <div class="img"><img src="img/together.webp" width="1320" height="820" loading="lazy" alt="Раздел «Вместе»"></div>
+    </div>
+
+    <div class="show rev">
+      <div class="txt">
+        <span class="tag">Питомец</span>
+        <h3>Маленький друг в углу плеера</h3>
+        <p>Танцует под музыку, подпрыгивает на басах, засыпает в тишине и морщится от дизлайков. Выберите из 50 питомцев или возьмите того, кого подберёт ONEsound.</p>
+      </div>
+      <div class="img"><img src="img/pets.webp" width="1320" height="820" loading="lazy" alt="Выбор питомца"></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2 class="h2">Установка за минуту</h2>
+    <p class="sub">Приложение обновляется само, так что скачать нужно только один раз.</p>
+    <div class="steps">
+      <div class="step"><h3>Скачайте установщик</h3><p>Нажмите «Скачать для Windows», загрузится <b>ONEsound-Setup.exe</b> последней версии.</p></div>
+      <div class="step"><h3>Запустите его</h3><p>Если Windows покажет синее окно SmartScreen, нажмите <kbd>Подробнее</kbd> → <kbd>Выполнить в любом случае</kbd>.</p></div>
+      <div class="step"><h3>Подключите музыку</h3><p>Войдите в Яндекс Музыку и/или Spotify. Музыка с компьютера играет сразу, без входа.</p></div>
+    </div>
+    <div class="notes">
+      <div class="note"><span class="ni">🛡️</span><div><b>Почему SmartScreen ругается?</b> У ONEsound пока нет платной подписи кода, поэтому Windows не знает издателя. Это обычное предупреждение для небольших программ.</div></div>
+      <div class="note"><span class="ni">🎧</span><div><b>Spotify работает только с Premium.</b> Это требование самого Spotify для сторонних плееров. Яндекс Музыка и треки с ПК работают без ограничений.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="final">
+    <img class="logo" src="img/icon.png" alt="ONEsound">
+    <h2 class="h2">Попробуйте ONEsound</h2>
+    <p class="sub">Бесплатно. Без рекламы. Для Windows 10 и 11.</p>
+    <div class="cta">
+      <a class="btn btn-big dl-exe" href="https://github.com/zelkemp/onesound-updates/releases/latest/download/ONEsound-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Скачать для Windows
+      </a>
+    </div>
+    <p class="meta"><span class="ver">Последняя версия</span><span class="dot">•</span><a href="https://github.com/zelkemp/onesound-updates/releases" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">что нового</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="by">Придумано и разработано by <b>Ra1skiyy &amp; Zelkemp</b></p>
+    <p>ONEsound не связан с Яндексом и Spotify. Названия сервисов принадлежат их владельцам.</p>
+  </div>
+</footer>
+
+<script>
+// Подтягиваем номер и ZIP последнего релиза. Без JS ссылки всё равно ведут на latest.
+(function(){
+  fetch('https://api.github.com/repos/zelkemp/onesound-updates/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(rel){
+      if(!rel||!rel.tag_name) return;
+      var v=rel.tag_name.replace(/^v/,'');
+      var exe=null, zip=null;
+      (rel.assets||[]).forEach(function(a){
+        if(/setup.*\.exe$/i.test(a.name)) exe=a;
+        else if(/\.zip$/i.test(a.name)) zip=a;
+      });
+      var size=exe?' · '+Math.round(exe.size/1048576)+' МБ':'';
+      document.querySelectorAll('.ver').forEach(function(el){el.innerHTML='Версия <b>'+v+'</b>'+size;});
+      if(exe) document.querySelectorAll('.dl-exe').forEach(function(a){a.href=exe.browser_download_url;});
+      if(zip) document.querySelectorAll('.dl-zip').forEach(function(a){a.href=zip.browser_download_url;});
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>

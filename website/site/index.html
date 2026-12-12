@@ -51,7 +51,7 @@ img{display:block;max-width:100%;height:auto}
 .hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;
   background:radial-gradient(900px 600px at 50% 38%,rgba(139,92,246,.22),transparent 70%),radial-gradient(600px 400px at 15% 90%,rgba(255,204,0,.06),transparent 70%),radial-gradient(600px 400px at 85% 90%,rgba(30,215,96,.07),transparent 70%)}
-#orb{position:absolute;left:50%;top:44%;width:min(760px,130vw);height:min(760px,130vw);transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+#orb{position:absolute;left:50%;top:46%;width:max(100%,min(1500px,180vw));height:min(780px,140vw);transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .kicker em{font-style:normal;color:var(--text)}
 .hero h1{font-family:var(--display);font-weight:900;font-size:clamp(44px,9vw,124px);line-height:.95;letter-spacing:-.045em;margin:22px 0 26px;text-shadow:0 8px 60px rgba(18,14,31,.65)}
@@ -128,6 +128,23 @@ section{padding:120px 0 0}
 #mini.soft{filter:blur(12px)}
 .wide{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;align-items:center}
 .wide .pic{margin-top:0}
+.wide.rev{grid-template-columns:1.25fr 1fr}
+.news{margin:48px auto 0;max-width:860px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);padding:28px 32px 30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:inherit;font-weight:600;font-size:14px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;transition:.2s}
+.tabs button.on{color:#fff;background:var(--accent);border-color:transparent}
+.tabs button small{font-weight:500;opacity:.75;margin-left:6px}
+.nbody{max-height:540px;overflow:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;mask-image:linear-gradient(#000 88%,transparent);-webkit-mask-image:linear-gradient(#000 88%,transparent);padding-bottom:30px}
+.nbody h4{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em;margin:22px 0 10px}
+.nbody h4:first-child{margin-top:0}
+.nbody ul{list-style:none;display:grid;gap:10px}
+.nbody li{position:relative;padding-left:22px;color:#d6cfee;font-size:15.5px}
+.nbody li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--yandex),var(--pink),var(--mint))}
+.nbody code{font-size:13px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.08)}
+.nbody .muted,.nbody .date{color:var(--muted);font-size:14px}
+.nbody .date{margin-bottom:14px}
+.nbody a{text-decoration:underline;text-underline-offset:3px}
+.nbody .more{margin-top:20px;font-size:14px;color:var(--muted)}
 
 /* install */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;counter-reset:s}
@@ -144,7 +161,7 @@ kbd{font-family:var(--font);font-size:13px;padding:2px 8px;border-radius:7px;bac
 
 /* final */
 .final{position:relative;isolation:isolate;margin:140px 0 0;padding:110px 24px;text-align:center;overflow:hidden;border-radius:36px;border:1px solid var(--line)}
-#orb2{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);z-index:-1;opacity:.75}
+#orb2{position:absolute;left:50%;top:50%;width:max(100%,1300px);height:640px;transform:translate(-50%,-50%);z-index:-1;opacity:.8}
 .final::before{content:"";position:absolute;inset:0;z-index:-2;background:#150f26}
 .final .logo{width:84px;height:84px;border-radius:22px;margin:0 auto 26px;box-shadow:0 18px 50px -10px rgba(139,92,246,.9)}
 .final h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,76px);letter-spacing:-.045em;line-height:1}
@@ -164,7 +181,8 @@ footer .links a:hover{color:var(--text)}
   .dock .lnk{display:none}
   .bento{grid-template-columns:1fr 1fr}
   .c3,.c2,.c4,.c6{grid-column:span 2}
-  .wide{grid-template-columns:1fr}
+  .wide,.wide.rev{grid-template-columns:1fr}
+  .wide.rev .pic{order:2}
   .device .ov{right:-6px;bottom:30px}
   .device .badge{display:none}
 }
@@ -179,6 +197,9 @@ footer .links a:hover{color:var(--text)}
   .viz::-webkit-scrollbar{display:none}
   .viz span{flex:0 0 auto}
   .minibox{height:180px}
+  .news{padding:22px 20px 24px;border-radius:24px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:0 20px}
+  .tabs button{flex:0 0 auto}
   .b{padding:26px;border-radius:24px}
   .sh h2{font-size:clamp(28px,8.4vw,40px)}
   .hero{padding-top:104px}
@@ -203,7 +224,7 @@ footer .links a:hover{color:var(--text)}
   <a class="brand" href="#top"><img src="/img/icon.png" alt=""><span><b>ONE</b>sound</span></a>
   <a class="lnk" href="#features">Возможности</a>
   <a class="lnk" href="#install">Установка</a>
-  <a class="lnk" href="https://github.com/zelkemp/onesound-updates/releases" target="_blank" rel="noopener">Что нового</a>
+  <a class="lnk" href="#news">Что нового</a>
   <a class="go dl-exe" href="https://github.com/zelkemp/onesound-updates/releases/latest/download/ONEsound-Setup.exe">Скачать</a>
 </nav>
 
@@ -225,8 +246,8 @@ footer .links a:hover{color:var(--text)}
 
 <div class="stage" id="app">
   <div class="device" id="device">
-    <img class="main" src="/img/orbita-queue.webp" width="1300" height="800" alt="ONEsound: главный экран в дизайне «Орбита»">
-    <img class="ov" src="/img/overlay.webp" width="380" height="118" alt="Мини-плеер поверх игры" loading="lazy">
+    <img class="main" src="/img/screens/home.webp" width="1320" height="820" alt="ONEsound: главный экран">
+    <img class="ov" src="/img/screens/overlay.webp" width="380" height="118" alt="Мини-плеер поверх игры" loading="lazy">
     <div class="badge"><span class="pulse"></span>Играет из Spotify, дальше — Яндекс</div>
   </div>
 </div>
@@ -259,47 +280,74 @@ footer .links a:hover{color:var(--text)}
       <div class="b c4 rv">
         <span class="k">Визуализации</span>
         <h3>Шесть живых стилей</h3>
-        <p>Картинка двигается под ритм и подстраивается под цвета вашей темы. Попробуйте покликать.</p>
-        <div class="viz" id="viz"><span class="on" data-s="0">Слияние</span><span data-s="1">Туманность</span><span data-s="2">Орбиты</span><span data-s="3">Полосы</span><span data-s="4">Сияние</span><span data-s="5">Галактика</span></div>
-        <div class="minibox"><canvas id="mini" class="soft" aria-hidden="true"></canvas></div>
+        <p>Картинка двигается под ритм и подстраивается под цвета вашей темы. А «Выкл.» выключает всё до тишины. Попробуйте покликать.</p>
+        <div class="viz" id="viz"><span class="on" data-s="0">Слияние</span><span data-s="1">Туманность</span><span data-s="2">Орбиты</span><span data-s="3">Полосы</span><span data-s="4">Сияние</span><span data-s="5">Галактика</span><span data-s="6">Выкл.</span></div>
+        <div class="minibox"><canvas id="mini" aria-hidden="true"></canvas></div>
       </div>
       <div class="b c2 rv d1">
         <span class="k">Игровой оверлей</span>
         <h3>Трек, не сворачивая игру</h3>
         <p>Мини-плеер поверх любого окна. Пауза, перемотка, следующий трек.</p>
-        <div class="pic" style="margin-top:auto"><img src="/img/overlay.webp" width="380" height="118" alt="Оверлей" loading="lazy"></div>
+        <div class="pic" style="margin-top:auto"><img src="/img/screens/overlay.webp" width="380" height="118" alt="Оверлей" loading="lazy"></div>
       </div>
 
       <div class="b c6 rv wide">
         <div>
-          <span class="k">Караоке</span>
-          <h3>Пойте вместе с любимыми треками</h3>
-          <p>Полноэкранный режим: строки подсвечиваются в такт, клик по строке перематывает песню. Тексты подтягиваются сами.</p>
+          <span class="k">Сцена и караоке</span>
+          <h3>Текст песни поверх живой музыки</h3>
+          <p>Карточка трека «Сцена»: строки по центру подсвечиваются точно по пению, за ними дышит визуализация, а управление спрятано в стеклянную капсулу внизу. Клик по строке перематывает песню.</p>
         </div>
-        <div class="pic"><img src="/img/karaoke.webp" width="1320" height="820" alt="Караоке" loading="lazy"></div>
+        <div class="pic"><img src="/img/screens/scene.webp" width="1320" height="820" alt="Сцена с текстом песни" loading="lazy"></div>
+      </div>
+
+      <div class="b c6 rv wide rev">
+        <div class="pic"><img src="/img/screens/library.webp" width="1800" height="753" alt="Музыка на ПК на широком мониторе" loading="lazy"></div>
+        <div>
+          <span class="k">Музыка на ПК · широкие мониторы</span>
+          <h3>Ваши треки и весь экран под музыку</h3>
+          <p>ONEsound сам находит музыку в папках «Музыка» и «Загрузки», с эквалайзером и выбором колонок. Разделы и плеер собраны в плавающем доке снизу, а на мониторах 21:9 интерфейс сам подстраивается под размер окна.</p>
+        </div>
       </div>
 
       <div class="b c3 rv">
         <span class="k">Вместе</span>
         <h3>Общая библиотека с друзьями</h3>
         <p>Добавляйте друзей по коду, собирайте группы, лайкайте и комментируйте треки друг друга. Обновляется почти сразу.</p>
-        <div class="pic bleed"><img src="/img/together.webp" width="788" height="550" alt="Вместе" loading="lazy"></div>
+        <div class="pic bleed"><img src="/img/screens/together.webp" width="788" height="550" alt="Вместе" loading="lazy"></div>
       </div>
       <div class="b c3 rv d1">
         <span class="k">Итоги недели</span>
         <h3>Ваш вайб недели одной карточкой</h3>
         <p>Минуты, топ треков и самый заслушанный час. Сохраните картинку и отправьте друзьям.</p>
-        <div class="pic bleed"><img src="/img/wrapped.webp" width="788" height="714" alt="Итоги недели" loading="lazy"></div>
+        <div class="pic bleed"><img src="/img/screens/wrapped.webp" width="788" height="714" alt="Итоги недели" loading="lazy"></div>
       </div>
 
-      <div class="b c6 rv wide">
-        <div>
-          <span class="k">Питомец</span>
-          <h3>Маленький друг в углу плеера</h3>
-          <p>Танцует под музыку, подпрыгивает на басах, засыпает в тишине и морщится от дизлайков. 50 питомцев на выбор, и ONEsound подберёт того, кто подходит к вашей музыке.</p>
-        </div>
-        <div class="pic"><img src="/img/pets.webp" width="920" height="704" alt="Выбор питомца" loading="lazy"></div>
+      <div class="b c3 rv">
+        <span class="k">Настройки</span>
+        <h3>Под себя за пару кликов</h3>
+        <p>Светлая, тёмная или как в Windows, акцентный цвет и готовые пресеты: Атмосфера, Клуб, Ночь, Минимализм. Настройки открываются прямо в приложении.</p>
+        <div class="pic bleed"><img src="/img/screens/settings.webp" width="920" height="662" alt="Настройки оформления" loading="lazy"></div>
       </div>
+      <div class="b c3 rv d1">
+        <span class="k">Питомец</span>
+        <h3>Маленький друг в углу плеера</h3>
+        <p>Танцует под музыку, подпрыгивает на басах и засыпает в тишине. 50 питомцев на выбор, и ONEsound подберёт того, кто подходит к вашей музыке.</p>
+        <div class="pic bleed"><img src="/img/screens/pets.webp" width="920" height="704" alt="Выбор питомца" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="k">Обновления</span>
+      <h2>Что нового</h2>
+      <p>ONEsound обновляется часто и сам. Вот последние изменения.</p>
+    </div>
+    <div class="news rv" id="newsBox">
+      <div class="tabs" id="newsTabs"></div>
+      <div class="nbody" id="newsBody"><p class="muted">Загружаю список изменений… Если он не появился, смотрите <a href="https://github.com/zelkemp/onesound-updates/releases" target="_blank" rel="noopener">страницу релизов</a>.</p></div>
     </div>
   </div>
 </section>
@@ -356,18 +404,43 @@ var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var TOUCH=window.matchMedia('(pointer: coarse)').matches, MAXDPR=TOUCH?1.5:2, FRAME=TOUCH?1000/30:0;
 
 
-/* ---- последняя версия из GitHub ---- */
-fetch('https://api.github.com/repos/zelkemp/onesound-updates/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
- .then(function(r){return r.ok?r.json():null}).then(function(rel){
-  if(!rel||!rel.tag_name)return;
-  var v=rel.tag_name.replace(/^v/,''),exe=null,zip=null;
+/* ---- версия, ссылки и «Что нового» — всё из релизов GitHub, сайт обновлять не нужно ---- */
+var MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');}
+function mdHtml(body){
+  var out='',list=false,lines=(body||'').replace(/\r/g,'').split('\n');
+  for(var n=0;n<lines.length;n++){
+    var t=lines[n].trim();
+    if(/^(\*\*|#+\s*)Файлы/i.test(t))break; // технический раздел с файлами не показываем
+    if(/^#{1,4}\s+/.test(t)){if(list){out+='</ul>';list=false;}out+='<h4>'+inl(t.replace(/^#+\s+/,''))+'</h4>';}
+    else if(/^[-*]\s+/.test(t)){if(!list){out+='<ul>';list=true;}out+='<li>'+inl(t.replace(/^[-*]\s+/,''))+'</li>';}
+    else if(t){if(list){out+='</ul>';list=false;}out+='<p class="muted">'+inl(t)+'</p>';}
+  }
+  if(list)out+='</ul>';return out;
+}
+fetch('https://api.github.com/repos/zelkemp/onesound-updates/releases?per_page=6',{headers:{Accept:'application/vnd.github+json'}})
+ .then(function(r){return r.ok?r.json():null}).then(function(list){
+  if(!list||!list.length)return;
+  list=list.filter(function(r){return !r.draft&&!r.prerelease;});if(!list.length)return;
+  var rel=list[0],v=rel.tag_name.replace(/^v/,''),exe=null,zip=null;
   (rel.assets||[]).forEach(function(a){if(/setup.*\.exe$/i.test(a.name))exe=a;else if(/\.zip$/i.test(a.name))zip=a;});
   var mb=exe?Math.round(exe.size/1048576)+' МБ':'';
   document.querySelectorAll('.ver').forEach(function(e){e.innerHTML='Версия <b>'+v+'</b>'+(mb?' · '+mb:'');});
   document.querySelectorAll('.ver-s').forEach(function(e){e.textContent='версия '+v+(mb?' · '+mb:'');});
   if(exe)document.querySelectorAll('.dl-exe').forEach(function(a){a.href=exe.browser_download_url;});
   if(zip)document.querySelectorAll('.dl-zip').forEach(function(a){a.href=zip.browser_download_url;});
- }).catch(function(){});
+  // «Что нового»: вкладки по последним версиям
+  var tabs=document.getElementById('newsTabs'),box=document.getElementById('newsBody');
+  function show(i){var r=list[i],d=new Date(r.published_at||r.created_at);
+    box.innerHTML='<p class="date">'+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+'</p>'+(mdHtml(r.body)||'<p class="muted">Без описания.</p>')+
+      '<p class="more"><a href="'+r.html_url+'" target="_blank" rel="noopener">Релиз '+esc(r.tag_name)+' на GitHub</a> · <a href="https://github.com/zelkemp/onesound-updates/releases" target="_blank" rel="noopener">все версии</a></p>';
+    [].forEach.call(tabs.children,function(b,j){b.classList.toggle('on',j===i);});}
+  tabs.innerHTML='';list.slice(0,4).forEach(function(r,i){var b=document.createElement('button');b.type='button';
+    b.innerHTML=esc(r.tag_name.replace(/^v/,''))+(i===0?'<small>новая</small>':'');b.onclick=function(){show(i)};tabs.appendChild(b);});
+  show(0);
+ }).catch(function(e){console.warn('releases',e);});
 
 /* ---- появление при прокрутке ---- */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
@@ -381,42 +454,54 @@ if(!RM){addEventListener('scroll',tilt,{passive:true});tilt();}
 
 /* ---- «Слияние»: цветные волны внутри сферы ---- */
 var COLS=[[255,204,0],[255,140,190],[160,123,255],[62,230,160],[30,215,96]];
+/* ---- «Слияние» как в 0.7.2: две ленты (Яндекс и Spotify) сплетаются в центре ---- */
+var RIB=[[[255,204,0],[255,150,60],[240,130,200]],[[30,215,96],[62,200,200],[160,123,255]]];
+function ribbons(c,W,H,t,beat,o){
+  var cx=W/2+(o.mx||0)*40,cy=H/2+(o.my||0)*30,L=W*o.len,A=H*o.amp*(1+beat*.35),N=o.n;
+  c.lineWidth=o.lw;c.globalCompositeOperation='lighter';
+  for(var r=0;r<2;r++){
+    var dir=r?1:-1,cols=RIB[r];
+    var g;
+    if(r===1){g=c.createLinearGradient(cx-L,0,cx+L,0);g.addColorStop(0,'rgba('+cols[2]+',0)');g.addColorStop(.45,'rgba('+cols[2]+','+.85*o.alpha+')');g.addColorStop(.7,'rgba('+cols[1]+','+.9*o.alpha+')');g.addColorStop(.88,'rgba('+cols[0]+','+.9*o.alpha+')');g.addColorStop(1,'rgba('+cols[0]+',0)');}
+    else{g=c.createLinearGradient(cx-L,0,cx+L,0);g.addColorStop(0,'rgba('+cols[0]+',0)');g.addColorStop(.12,'rgba('+cols[0]+','+.9*o.alpha+')');g.addColorStop(.3,'rgba('+cols[1]+','+.9*o.alpha+')');g.addColorStop(.55,'rgba('+cols[2]+','+.85*o.alpha+')');g.addColorStop(1,'rgba('+cols[2]+',0)');}
+    c.strokeStyle=g;
+    for(var i=0;i<N;i++){
+      var u=i/(N-1)-.5;c.beginPath();
+      for(var k=0;k<=o.steps;k++){
+        var sx=k/o.steps*2-1,x=cx+sx*L,ax=Math.abs(sx);
+        var spread=(.12+.88*Math.pow(ax,1.3))*H*o.spread;
+        var y=cy+Math.sin(sx*2.4*dir+t*.85+r*3.1+(o.mx||0))*A*(1-.35*ax)
+             +u*spread*(1+.25*Math.sin(t*1.3+i*.3))
+             +Math.sin(sx*6.5+t*1.6+i*.22+r)*H*.012*(1+beat);
+        k?c.lineTo(x,y):c.moveTo(x,y);
+      }
+      c.stroke();
+    }
+  }
+  c.globalCompositeOperation='source-over';
+}
 function fusion(wrap,opt){
   var cb=wrap.querySelector('.bands'),cf=wrap.querySelector('.fx'),bx=cb.getContext('2d'),fx=cf.getContext('2d');
-  var W,H,dpr,mx=0,my=0,tx=0,ty=0,last=0,BR=.5; // полосы рисуем в половинном разрешении: их всё равно размывает CSS
+  var W,H,dpr,mx=0,my=0,tx=0,ty=0,last=0,BR=.5;
   function size(){dpr=Math.min(devicePixelRatio||1,MAXDPR);W=wrap.clientWidth;H=wrap.clientHeight;cf.width=W*dpr;cf.height=H*dpr;cb.width=W*BR;cb.height=H*BR;
-    wrap.style.setProperty('--bl',Math.round(Math.min(W,H)*.022)+'px');}
+    wrap.style.setProperty('--bl',Math.round(Math.min(W,H)*.03)+'px');}
   size();addEventListener('resize',size);
   if(opt.mouse&&!TOUCH)addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);});
-  var parts=[];for(var i=0;i<(TOUCH?40:70);i++)parts.push({a:Math.random()*6.28,r:.5+Math.random()*.55,s:(.0006+Math.random()*.0016)*(Math.random()<.5?-1:1),z:Math.random()*2+.6,c:COLS[i%5]});
+  var parts=[];for(var i=0;i<(TOUCH?30:60);i++)parts.push({x:Math.random(),y:Math.random(),s:.00004+Math.random()*.00012,z:Math.random()*1.6+.5,c:RIB[i%2][i%3]});
   function frame(ms){
     if(FRAME&&ms-last<FRAME&&!RM){if(!opt.paused)requestAnimationFrame(frame);return;}last=ms;
     var t=ms/1000;if(TOUCH||!opt.mouse){tx=Math.sin(t*.35)*.35;ty=Math.cos(t*.27)*.25;}mx+=(tx-mx)*.04;my+=(ty-my)*.04;
-    var beat=Math.pow(Math.abs(Math.sin(t*2.05)),6),amp=1+beat*.22;
-    var cx=W/2+mx*30,cy=H/2+my*30,R=Math.min(W,H)*.34*(1+beat*.025);
-    // --- размытый слой: цветные волны внутри сферы
-    var c=bx;c.setTransform(BR,0,0,BR,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);
-    c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
-    c.fillStyle='#1d1533';c.fillRect(cx-R,cy-R,R*2,R*2);c.globalCompositeOperation='lighter';
-    for(var k=0;k<5;k++){
-      var col=COLS[k],base=cy-R*.75+k*R*.38+Math.sin(t*.4+k)*R*.06,th=R*(.32+.06*Math.sin(t*.7+k*1.7));
-      c.beginPath();
-      for(var x=-R*1.1;x<=R*1.1;x+=R/14){var y=base+Math.sin(x/R*2.2+t*(.6+k*.13)+k*1.3+mx*2)*R*.16*amp+Math.sin(x/R*5.1-t*1.1+k)*R*.05*amp+my*R*.1;x===-R*1.1?c.moveTo(cx+x,y):c.lineTo(cx+x,y);}
-      for(var x2=R*1.1;x2>=-R*1.1;x2-=R/14){c.lineTo(cx+x2,base+th+Math.sin(x2/R*2.0+t*(.5+k*.11)+k*2.1)*R*.14*amp);}
-      c.closePath();
-      var lg=c.createLinearGradient(cx-R,0,cx+R,0);lg.addColorStop(0,'rgba('+col+',.15)');lg.addColorStop(.5,'rgba('+col+',.75)');lg.addColorStop(1,'rgba('+col+',.2)');
-      c.fillStyle=lg;c.fill();
-    }
-    c.globalCompositeOperation='source-over';
-    var e=c.createRadialGradient(cx,cy,R*.55,cx,cy,R);e.addColorStop(0,'rgba(18,14,31,0)');e.addColorStop(1,'rgba(18,14,31,.85)');c.fillStyle=e;c.fillRect(cx-R,cy-R,R*2,R*2);
-    c.restore();
-    // --- чёткий слой: ореол, кольцо, частицы
+    var beat=Math.pow(Math.abs(Math.sin(t*2.05)),6);
+    var narrow=W<700;
+    // свечение под лентами (размывается CSS)
+    var c=bx;c.setTransform(BR,0,0,BR,0,0);c.clearRect(0,0,W,H);
+    ribbons(c,W,H,t,beat,{mx:mx,my:my,len:.5,amp:narrow?.16:.13,spread:narrow?.3:.24,n:6,lw:H*.035,alpha:.55,steps:36});
+    var g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,H*.3);g.addColorStop(0,'rgba(160,123,255,'+(.25+beat*.2)+')');g.addColorStop(1,'rgba(160,123,255,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    // тонкие нити
     c=fx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-    var g=c.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.55);g.addColorStop(0,'rgba(139,92,246,.28)');g.addColorStop(1,'rgba(139,92,246,0)');
-    c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.55,0,7);c.arc(cx,cy,R*.98,0,7,true);c.fill();
-    c.lineWidth=1.5;c.strokeStyle='rgba(255,255,255,'+(.1+beat*.15)+')';c.beginPath();c.arc(cx,cy,R+6,0,7);c.stroke();
-    for(var i=0;i<parts.length;i++){var p=parts[i];p.a+=p.s*(1+beat*2);var pr=R*(1.08+p.r*.9),px=cx+Math.cos(p.a)*pr,py=cy+Math.sin(p.a)*pr*.92;
-      c.fillStyle='rgba('+p.c+','+(.35+.4*Math.sin(t*2+i))+')';c.beginPath();c.arc(px,py,p.z*(1+beat*.5),0,7);c.fill();}
+    ribbons(c,W,H,t,beat,{mx:mx,my:my,len:.5,amp:narrow?.16:.13,spread:narrow?.3:.24,n:TOUCH?16:26,lw:1,alpha:.55,steps:TOUCH?50:80});
+    for(var i=0;i<parts.length;i++){var p=parts[i];p.x+=p.s*(1+beat*3);if(p.x>1)p.x=0;
+      c.fillStyle='rgba('+p.c+','+(.25+.35*Math.sin(t*1.5+i))+')';c.beginPath();c.arc(p.x*W,p.y*H,p.z,0,7);c.fill();}
     if(!RM&&!opt.paused)requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -431,7 +516,7 @@ var o2=fusion(document.getElementById('orb2'),{paused:false,id:2});
 /* ---- мини-визуализатор с переключением стилей ---- */
 var mc=document.getElementById('mini'),mx2=mc.getContext('2d'),style=0,MW,MH,md;
 function ms(){md=Math.min(devicePixelRatio||1,MAXDPR);MW=mc.clientWidth;MH=mc.clientHeight;mc.width=MW*md;mc.height=MH*md;}ms();addEventListener('resize',ms);
-document.getElementById('viz').addEventListener('click',function(e){var s=e.target.getAttribute('data-s');if(s==null)return;style=+s;mc.classList.toggle('soft',[0,1,4].indexOf(style)>=0);
+document.getElementById('viz').addEventListener('click',function(e){var s=e.target.getAttribute('data-s');if(s==null)return;style=+s;mc.classList.toggle('soft',[1,4].indexOf(style)>=0);
   this.querySelectorAll('span').forEach(function(x){x.classList.toggle('on',x===e.target);});});
 var stars=[];for(var i=0;i<160;i++)stars.push({a:Math.random()*6.28,r:Math.random(),c:COLS[i%5]});
 var miniVis=true;new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!miniVis)requestAnimationFrame(mini);miniVis=v;}).observe(mc);
@@ -440,10 +525,10 @@ function mini(ms_){
   if(FRAME&&ms_-mlast<FRAME&&!RM){if(miniVis)requestAnimationFrame(mini);return;}mlast=ms_;
   var t=ms_/1000,c=mx2,W=MW,H=MH,cx=W/2,cy=H/2,beat=Math.pow(Math.abs(Math.sin(t*2.05)),6);
   c.setTransform(md,0,0,md,0,0);c.globalCompositeOperation='source-over';c.fillStyle='rgba(20,15,35,1)';c.fillRect(0,0,W,H);
+  if(style===6){if(!RM&&miniVis)requestAnimationFrame(mini);return;}
   c.globalCompositeOperation='lighter';
-  if(style===0){ // слияние
-    (function(c){for(var k=0;k<5;k++){c.beginPath();for(var x=0;x<=W;x+=12){var y=H*(.2+k*.16)+Math.sin(x/W*6+t*(.8+k*.2)+k)*H*.12*(1+beat*.4);x?c.lineTo(x,y):c.moveTo(x,y);}
-      c.lineTo(W,H*(.2+k*.16)+H*.2);c.lineTo(0,H*(.2+k*.16)+H*.2);c.closePath();c.fillStyle='rgba('+COLS[k]+',.5)';c.fill();}})(c);
+  if(style===0){ // слияние: две ленты
+    ribbons(c,W,H,t,beat,{len:.5,amp:.22,spread:.4,n:TOUCH?14:22,lw:1.2,alpha:.75,steps:60});
   }else if(style===1){ // туманность
     (function(c){for(var k=0;k<6;k++){var a=t*.3+k*1.05,x=cx+Math.cos(a)*W*.25,y=cy+Math.sin(a*1.3)*H*.25;c.fillStyle='rgba('+COLS[k%5]+',.55)';c.beginPath();c.arc(x,y,H*(.28+beat*.08),0,7);c.fill();}})(c);
   }else if(style===2){ // орбиты
